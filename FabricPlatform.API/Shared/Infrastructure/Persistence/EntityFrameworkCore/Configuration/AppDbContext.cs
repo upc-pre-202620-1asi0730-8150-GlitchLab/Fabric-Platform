@@ -7,6 +7,7 @@ using FabricPlatform.API.Shared.Infrastructure.Persistence.EntityFrameworkCore.I
 using FabricPlatform.API.Shared.Infrastructure.Persistence.EntityFrameworkCore.Converters;
 using Microsoft.EntityFrameworkCore;
 using FabricPlatform.API.Batches.Infrastructure.Persistence.EntityFrameworkCore.Configuration;
+using FabricPlatform.API.IAM.Domain.Model.Aggregates;
 
 namespace FabricPlatform.API.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configuration;
 
@@ -14,6 +15,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 {
     public DbSet<FabricInspection> FabricInspections => Set<FabricInspection>();
     public DbSet<Defect> Defects => Set<Defect>();
+    public DbSet<User> Users => Set<User>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder builder)
     {
